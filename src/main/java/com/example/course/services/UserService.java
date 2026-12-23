@@ -30,6 +30,11 @@ public class UserService {
 	}
 
 	public void delete(Long id) {
+		try {
+			repository.deleteById(id);
+		} catch (RuntimeException e) {
+			throw new ResourceNotFoundException(id);
+		}
 		repository.deleteById(id);
 	}
 
